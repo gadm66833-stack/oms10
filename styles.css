@@ -1,0 +1,436 @@
+/* ===========================================================
+   صدقة جارية — صفحة استغفار
+   ليل أخضر غامق + ذهبي دافي، عربي من اليمين للشمال
+   =========================================================== */
+
+:root {
+  --bg: #07100f;
+  --cream: #f2ece0;
+  --cream-soft: #cfc8ba;
+  --muted: #909690;
+  --gold: #d7b877;
+  --gold-soft: #b99a5e;
+  --line: rgba(215, 184, 119, 0.22);
+  --card: rgba(11, 25, 23, 0.72);
+  --shadow: 0 22px 55px -32px rgba(0, 0, 0, 0.95);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  min-height: 100%;
+  background:
+    radial-gradient(120% 70% at 50% -10%, #14312b 0%, rgba(20, 49, 43, 0) 55%),
+    radial-gradient(90% 60% at 50% 110%, #0f2622 0%, rgba(15, 38, 34, 0) 60%),
+    var(--bg);
+  color: var(--cream);
+  font-family: "Tajawal", "Segoe UI", "Noto Naskh Arabic", Tahoma, sans-serif;
+  font-size: 17px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
+  overflow-x: hidden;
+}
+
+.glow {
+  position: fixed;
+  inset: -20% -20% auto -20%;
+  height: 70vh;
+  background: radial-gradient(closest-side, rgba(215, 184, 119, 0.13), rgba(215, 184, 119, 0));
+  pointer-events: none;
+  z-index: 0;
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 430px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* ================= الكارت الأول ================= */
+.head {
+  padding: 26px 22px 22px;
+  text-align: center;
+  animation: rise 650ms ease-out both;
+}
+
+.kicker {
+  margin: 0 0 12px;
+  font-size: 0.8rem;
+  color: var(--gold);
+  opacity: 0.92;
+}
+
+.names {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.name-line {
+  display: block;
+  font-family: "Amiri", "Noto Naskh Arabic", Georgia, serif;
+  font-size: clamp(1.45rem, 6.6vw, 1.95rem);
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--cream);
+  text-shadow: 0 2px 22px rgba(215, 184, 119, 0.16);
+  overflow-wrap: anywhere;
+}
+
+.names-orn {
+  display: block;
+  width: 54px;
+  height: 1px;
+  margin: 8px 0;
+  background: linear-gradient(90deg, rgba(215, 184, 119, 0), rgba(215, 184, 119, 0.75), rgba(215, 184, 119, 0));
+}
+
+.dedication {
+  margin: 10px 0 0;
+  font-size: 0.84rem;
+  line-height: 1.7;
+  color: var(--gold-soft);
+}
+
+.rahma {
+  font-family: "Amiri", "Noto Naskh Arabic", Georgia, serif;
+  font-size: clamp(1.02rem, 4.4vw, 1.2rem);
+  color: var(--cream-soft);
+  margin: 8px 0 0;
+}
+
+/* ================= زر الاستغفار ================= */
+.tasbeeh {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(56vw, 198px);
+  height: min(56vw, 198px);
+  margin: 22px auto 18px;
+  border-radius: 50%;
+  border: 1px solid rgba(215, 184, 119, 0.55);
+  background: radial-gradient(circle at 50% 32%, #1d3f36 0%, #102723 62%, #0a1a17 100%);
+  color: var(--cream);
+  cursor: pointer;
+  font-family: inherit;
+  box-shadow:
+    0 0 0 9px rgba(215, 184, 119, 0.05),
+    0 0 0 18px rgba(215, 184, 119, 0.03),
+    0 20px 40px -22px rgba(0, 0, 0, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: transform 120ms ease, box-shadow 200ms ease;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.tasbeeh:active {
+  transform: scale(0.965);
+  box-shadow:
+    0 0 0 9px rgba(215, 184, 119, 0.09),
+    0 0 0 18px rgba(215, 184, 119, 0.05),
+    0 0 40px -6px rgba(215, 184, 119, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.tasbeeh:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; }
+
+.tasbeeh-text {
+  font-family: "Amiri", "Noto Naskh Arabic", Georgia, serif;
+  font-size: clamp(1.25rem, 5.4vw, 1.5rem);
+  color: var(--cream);
+  text-shadow: 0 1px 18px rgba(215, 184, 119, 0.25);
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(215, 184, 119, 0.7);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tasbeeh.pulse .ring { animation: ringOut 700ms ease-out; }
+
+/* ================= العدّاد ================= */
+.total-wrap {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  direction: ltr;
+}
+
+.total {
+  font-family: "Amiri", "Noto Naskh Arabic", Georgia, serif;
+  font-size: clamp(2rem, 9vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.total.bump { animation: bump 320ms ease-out; }
+
+.total-label {
+  font-size: 0.95rem;
+  color: var(--cream-soft);
+  direction: rtl;
+}
+
+.total-note {
+  margin: 6px 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  min-height: 1.4em;
+}
+
+.total-note.offline { color: #c9a06a; }
+
+.mine {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  color: var(--cream-soft);
+}
+
+/* ================= الأذكار ================= */
+.adhkar {
+  padding: 20px 20px 20px;
+  text-align: center;
+}
+
+.sec-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 0 14px;
+  font-family: "Amiri", "Noto Naskh Arabic", Georgia, serif;
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--gold);
+}
+
+.sec-title::before,
+.sec-title::after {
+  content: "";
+  height: 1px;
+  width: 42px;
+  background: linear-gradient(90deg, rgba(215, 184, 119, 0), rgba(215, 184, 119, 0.55));
+}
+
+.sec-title::after {
+  background: linear-gradient(270deg, rgba(215, 184, 119, 0), rgba(215, 184, 119, 0.55));
+}
+
+/* الصورة ورا الأذكار */
+.photo-panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid rgba(215, 184, 119, 0.18);
+  background: #081412;
+  isolation: isolate;
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0%;
+  display: block;
+  z-index: 0;
+}
+
+/* الغامق بيبدأ تحت الوش وبيقوى لحد ما يوصل لكلام الأذكار */
+.veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 13, 12, 0.02) 0%,
+    rgba(5, 13, 12, 0.06) 18%,
+    rgba(5, 13, 12, 0.20) 28%,
+    rgba(5, 13, 12, 0.44) 34%,
+    rgba(5, 13, 12, 0.72) 40%,
+    rgba(5, 13, 12, 0.90) 46%,
+    rgba(5, 13, 12, 0.95) 56%,
+    rgba(5, 13, 12, 0.97) 100%
+  );
+}
+
+.dhikr {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  padding: 80% 16px 20px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dhikr li {
+  font-family: "Amiri", "Noto Naskh Arabic", Georgia, serif;
+  font-size: clamp(0.9rem, 4.4vw, 1rem);
+  line-height: 1.85;
+  color: #f8f3ea;
+  text-align: right;
+  padding-right: 16px;
+  position: relative;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 14px rgba(0, 0, 0, 0.75);
+}
+
+.dhikr li::before {
+  content: "";
+  position: absolute;
+  right: 2px;
+  top: 0.78em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: 0.85;
+}
+
+/* ================= الدعاء والمشاركة ================= */
+.last { padding: 20px 20px 18px; }
+
+.dua {
+  font-family: "Amiri", "Noto Naskh Arabic", Georgia, serif;
+  font-size: 1rem;
+  line-height: 2;
+  color: var(--cream-soft);
+  margin: 0;
+  padding: 14px 16px;
+  border-right: 2px solid var(--gold-soft);
+  border-radius: 12px;
+  background: rgba(215, 184, 119, 0.05);
+  text-align: right;
+}
+
+.share-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.share, .copy {
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 14px 18px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: transform 120ms ease, background 200ms ease, border-color 200ms ease;
+  touch-action: manipulation;
+}
+
+.share {
+  border: 1px solid rgba(215, 184, 119, 0.5);
+  background: linear-gradient(180deg, rgba(215, 184, 119, 0.18), rgba(215, 184, 119, 0.07));
+  color: var(--cream);
+}
+
+.copy {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: transparent;
+  color: var(--cream-soft);
+  font-size: 0.92rem;
+  padding: 12px 18px;
+}
+
+.share:active, .copy:active { transform: scale(0.985); }
+.share:focus-visible, .copy:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+.foot {
+  position: relative;
+  z-index: 1;
+  margin: 18px 0 4px;
+  font-family: "Amiri", "Noto Naskh Arabic", Georgia, serif;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* ================= رسالة صغيرة ================= */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(26px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 14px);
+  background: #123029;
+  color: var(--cream);
+  border: 1px solid var(--line);
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease, transform 220ms ease;
+  z-index: 5;
+  white-space: nowrap;
+}
+
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ================= الحركة ================= */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ringOut {
+  0% { opacity: 0.75; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.22); }
+}
+
+@keyframes bump {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.07); }
+  100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .head { animation: none; }
+  .tasbeeh.pulse .ring { animation: none; }
+  .total.bump { animation: none; }
+  .tasbeeh, .share, .copy, .toast { transition: none; }
+}
+
+/* شاشات قصيرة */
+@media (max-height: 720px) {
+  .tasbeeh { width: min(46vw, 164px); height: min(46vw, 164px); margin: 16px auto 14px; }
+  .head { padding: 20px 18px 18px; }
+}
+
+/* شاشات أعرض شوية */
+@media (min-width: 480px) {
+  .photo-panel { max-width: 360px; margin: 0 auto; }
+}

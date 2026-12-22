@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="صدقة جارية">
+  <rect width="64" height="64" rx="15" fill="#07100f"/>
+  <circle cx="32" cy="33" r="19" fill="none" stroke="#d7b877" stroke-width="1.6" opacity="0.85"/>
+  <circle cx="32" cy="33" r="13" fill="none" stroke="#d7b877" stroke-width="1" opacity="0.4"/>
+  <path d="M32 20v26M25 26h14M25 33h14M25 40h14" stroke="#f2ece0" stroke-width="1.6" stroke-linecap="round" opacity="0.55"/>
+</svg>

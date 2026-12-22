@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>صدقة جارية — استغفار للمرحوم هاني وأحمد المحفوضي</title>
+<meta name="description" content="صدقة جارية للمرحوم هاني المحفوضي والمرحوم أحمد هاني المحفوضي: استغفر الله وارحمهما. كل ضغطة بتتضاف لمجموع كل اللي فتحوا الصفحة.">
+<meta name="theme-color" content="#07100f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="صدقة جارية — استغفار للمرحوم هاني وأحمد المحفوضي">
+<meta property="og:description" content="إهداء من محمد هاني المحفوضي إلى أبيه وأخيه. كل ضغطة استغفار بتتضاف لمجموع الجميع.">
+<!-- بعد الرفع على GitHub Pages: بدّل اللينك ده بلينك الصورة الكامل https://<حسابك>.github.io/<الريبو>/photo.jpg -->
+<meta property="og:image" content="photo.jpg">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="glow" aria-hidden="true"></div>
+
+<main class="page">
+
+  <section class="card head">
+    <p class="kicker">صدقة جارية</p>
+
+    <!-- ✏️ عدّل الأسماء من هنا وبس (سطر لكل اسم) -->
+    <h1 class="names" id="names">
+      <span class="name-line">المرحوم هاني المحفوضي</span>
+      <span class="names-orn" aria-hidden="true"></span>
+      <span class="name-line">المرحوم أحمد هاني المحفوضي</span>
+    </h1>
+
+    <p class="dedication">إهداء من محمد هاني المحفوضي إلى أبيه وأخيه</p>
+
+    <p class="rahma">اللهم اغفر لهما وارحمهما</p>
+
+    <button class="tasbeeh" id="tasbeehBtn" type="button" aria-label="استغفر الله — كل ضغطة تحسب استغفار">
+      <span class="ring" aria-hidden="true"></span>
+      <span class="tasbeeh-text">استغفر الله</span>
+    </button>
+
+    <div class="total-wrap">
+      <div class="total" id="total" aria-live="polite" aria-atomic="true">0</div>
+      <div class="total-label">استغفار</div>
+    </div>
+
+    <p class="total-note" id="totalNote">مجموع استغفار كل اللي فتحوا الصفحة</p>
+    <p class="mine" id="mineLine">إنت استغفرت <span id="mineCount">0</span> مرة</p>
+  </section>
+
+  <section class="card adhkar">
+    <h2 class="sec-title">أذكار</h2>
+
+    <div class="photo-panel">
+      <img class="photo" src="photo.jpg" alt="صورة المرحوم هاني المحفوضي" width="519" height="954">
+      <div class="veil" aria-hidden="true"></div>
+      <ul class="dhikr">
+        <li>أستغفر الله العظيم وأتوب إليه</li>
+        <li>اللهم اغفر لهما وارحمهما وعافهما واعفُ عنهما</li>
+        <li>اللهم آنس وحشتهما واجعل قبريهما روضةً من رياض الجنة</li>
+        <li>سبحان الله وبحمده، سبحان الله العظيم</li>
+        <li>لا حول ولا قوة إلا بالله</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card last">
+    <p class="dua">اللهم اجعلهما في روضة من رياض الجنة، وثبّتهما عند السؤال، واجعل قبريهما روضةً ونورًا، وارزقهما الفردوس الأعلى.</p>
+
+    <div class="share-row">
+      <button class="share" id="shareBtn" type="button">ابعت الصفحة على واتساب</button>
+      <button class="copy" id="copyBtn" type="button">انسخ اللينك</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">اللهم تقبّل</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
